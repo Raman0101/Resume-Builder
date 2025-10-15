@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #1F2937;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #1F2937;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9em;
+            color: #6B7280;
+        }
+        
+        .contact-info a {
+            color: #1F2937;
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h2 {
+            font-size: 1.4em;
+            color: #1F2937;
+            border-bottom: 1px solid #E5E7EB;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .work-item, .education-item {
+            margin-bottom: 20px;
+        }
+        
+        .work-item h3, .education-item h3 {
+            font-size: 1.1em;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+        
+        .work-meta, .education-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: #6B7280;
+        }
+        
+        .description {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        
+        .achievements {
+            margin-left: 20px;
+        }
+        
+        .achievements li {
+            margin-bottom: 3px;
+        }
+        
+        .skill-category {
+            margin-bottom: 15px;
+        }
+        
+        .skill-category h4 {
+            font-size: 1em;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+        
+        .skill-category p {
+            color: #6B7280;
+        }
+        
+        .gpa {
+            font-style: italic;
+            color: #6B7280;
+        }
+        
+        @media print {
+            body {
+                font-size: 12px;
+            }
+            
+            .container {
+                padding: 0;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{personalInfo.fullName}}</h1>
+            <div class="contact-info">
+                {{#if personalInfo.email}}
+                <a href="mailto:{{personalInfo.email}}">{{personalInfo.email}}</a>
+                {{/if}}
+                {{#if personalInfo.phone}}
+                <span>{{personalInfo.phone}}</span>
+                {{/if}}
+                {{#if personalInfo.address}}
+                <span>{{personalInfo.address}}</span>
+                {{/if}}
+                {{#if personalInfo.website}}
+                <a href="http://{{personalInfo.website}}" target="_blank">{{personalInfo.website}}</a>
+                {{/if}}
+                {{#if personalInfo.linkedin}}
+                <a href="https://linkedin.com/in/{{personalInfo.linkedin}}" target="_blank">LinkedIn</a>
+                {{/if}}
+                {{#if personalInfo.github}}
+                <a href="https://github.com/{{personalInfo.github}}" target="_blank">GitHub</a>
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        {{#if summary}}
+        <div class="section">
+            <h2>Professional Summary</h2>
+            <p>{{summary}}</p>
+        </div>
+        {{/if}}
+
+        <!-- Work Experience -->
+        {{#if workExperience}}
+        <div class="section">
+            <h2>Work Experience</h2>
+            {{workExperience}}
+        </div>
+        {{/if}}
+
+        <!-- Education -->
+        {{#if education}}
+        <div class="section">
+            <h2>Education</h2>
+            {{education}}
+        </div>
+        {{/if}}
+
+        <!-- Skills -->
+        {{#if skills}}
+        <div class="section">
+            <h2>Skills</h2>
+            {{skills}}
+        </div>
+        {{/if}}
+    </div>
+</body>
+</html>

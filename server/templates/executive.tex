@@ -1,0 +1,234 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fontawesome}
+\usepackage{array}
+\usepackage{tabularx}
+
+% Define colors
+\definecolor{primary}{HTML}{2F4F4F}
+\definecolor{secondary}{HTML}{708090}
+\definecolor{accent}{HTML}{B22222}
+
+% Configure hyperlinks
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary,
+    citecolor=primary
+}
+
+% Configure section formatting
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\color{accent}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{secondary}}{}{0em}{}
+
+% Remove page numbers
+\pagestyle{empty}
+
+% Configure itemize
+\setlist[itemize]{leftmargin=*,nosep}
+
+\begin{document}
+
+% Header
+\begin{center}
+    {\Huge\bfseries\color{primary} {{personalInfo.fullName}}}
+    
+    \vspace{0.5em}
+    
+    {{#if personalInfo.email}}
+    \faEnvelope \quad \href{mailto:{{personalInfo.email}}}{{{personalInfo.email}}}
+    {{/if}}
+    {{#if personalInfo.phone}}
+    \quad \faPhone \quad {{personalInfo.phone}}
+    {{/if}}
+    {{#if personalInfo.address}}
+    \quad \faMapMarker \quad {{personalInfo.address}}
+    {{/if}}
+    
+    {{#if personalInfo.website}}
+    \faGlobe \quad \href{http://{{personalInfo.website}}}{{{personalInfo.website}}}
+    {{/if}}
+    {{#if personalInfo.linkedin}}
+    \quad \faLinkedin \quad \href{https://linkedin.com/in/{{personalInfo.linkedin}}}{{{personalInfo.linkedin}}}
+    {{/if}}
+    {{#if personalInfo.github}}
+    \quad \faGithub \quad \href{https://github.com/{{personalInfo.github}}}{{{personalInfo.github}}}
+    {{/if}}
+\end{center}
+
+\vspace{1em}
+
+% Professional Summary
+{{#if summary}}
+\section{Executive Summary}
+{{summary}}
+{{/if}}
+
+% Work Experience
+{{#if workExperience}}
+\section{Executive Experience}
+{{#each workExperience}}
+\subsection{{{position}} - {{company}}}
+{{#if location}}
+\textit{{{location}}}
+{{/if}}
+{{#if startDate}}
+{{startDate}}{{#if endDate}} - {{endDate}}{{/if}}
+{{/if}}
+
+{{#if description}}
+{{description}}
+{{/if}}
+
+{{#if achievements}}
+\begin{itemize}
+{{#each achievements}}
+\item {{this}}
+{{/each}}
+\end{itemize}
+{{/if}}
+
+\vspace{0.5em}
+{{/each}}
+{{/if}}
+
+% Education
+{{#if education}}
+\section{Education}
+{{#each education}}
+\subsection{{{degree}} - {{institution}}}
+{{#if field}}
+\textit{{{field}}}
+{{/if}}
+{{#if location}}
+{{location}}
+{{/if}}
+{{#if startDate}}
+{{startDate}}{{#if endDate}} - {{endDate}}{{/if}}
+{{/if}}
+
+{{#if gpa}}
+GPA: {{gpa}}
+{{/if}}
+
+{{#if description}}
+{{description}}
+{{/if}}
+
+\vspace{0.5em}
+{{/each}}
+{{/if}}
+
+% Skills
+{{#if skills}}
+\section{Core Competencies}
+{{#each skills}}
+\textbf{{{category}}}: {{#each items}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+
+{{/each}}
+{{/if}}
+
+% Projects
+{{#if projects}}
+\section{Key Projects \& Achievements}
+{{#each projects}}
+\subsection{{{name}}}
+{{#if description}}
+{{description}}
+{{/if}}
+
+{{#if technologies}}
+\textbf{Technologies:} {{#each technologies}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+{{/if}}
+
+{{#if url}}
+\textbf{Link:} \href{http://{{url}}}{{{url}}}
+{{/if}}
+
+{{#if github}}
+\textbf{GitHub:} \href{https://github.com/{{github}}}{{{github}}}
+{{/if}}
+
+\vspace{0.5em}
+{{/each}}
+{{/if}}
+
+% Certifications
+{{#if certifications}}
+\section{Professional Certifications}
+{{#each certifications}}
+\subsection{{{name}} - {{issuer}}}
+{{#if date}}
+{{date}}
+{{/if}}
+
+{{#if credentialId}}
+Credential ID: {{credentialId}}
+{{/if}}
+
+{{#if url}}
+\textbf{Link:} \href{http://{{url}}}{{{url}}}
+{{/if}}
+
+\vspace{0.5em}
+{{/each}}
+{{/if}}
+
+% Languages
+{{#if languages}}
+\section{Languages}
+{{#each languages}}
+\textbf{{{language}}}: {{proficiency}}
+
+{{/each}}
+{{/if}}
+
+% Additional Information
+{{#if additionalInfo.interests}}
+\section{Interests}
+{{#each additionalInfo.interests}}
+{{this}}{{#unless @last}}, {{/unless}}
+{{/each}}
+{{/if}}
+
+{{#if additionalInfo.volunteerWork}}
+\section{Board \& Volunteer Experience}
+{{#each additionalInfo.volunteerWork}}
+\subsection{{{role}} - {{organization}}}
+{{#if startDate}}
+{{startDate}}{{#if endDate}} - {{endDate}}{{/if}}
+{{/if}}
+
+{{#if description}}
+{{description}}
+{{/if}}
+
+\vspace{0.5em}
+{{/each}}
+{{/if}}
+
+{{#if additionalInfo.publications}}
+\section{Publications \& Speaking}
+{{#each additionalInfo.publications}}
+\subsection{{{title}}}
+{{#if publisher}}
+\textit{{{publisher}}}
+{{/if}}
+{{#if date}}
+{{date}}
+{{/if}}
+
+{{#if url}}
+\textbf{Link:} \href{http://{{url}}}{{{url}}}
+{{/if}}
+
+\vspace{0.5em}
+{{/each}}
+{{/if}}
+
+\end{document}

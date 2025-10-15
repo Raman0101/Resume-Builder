@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2C3E50;
+            background: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #191970;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            color: #191970;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 0.95em;
+            color: #4682B4;
+        }
+        
+        .contact-info a {
+            color: #191970;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            font-size: 1.5em;
+            color: #191970;
+            border-bottom: 2px solid #FF8C00;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .work-item, .education-item {
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 3px solid #E5E7EB;
+        }
+        
+        .work-item h3, .education-item h3 {
+            font-size: 1.2em;
+            color: #2C3E50;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .work-meta, .education-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: #4682B4;
+            font-style: italic;
+        }
+        
+        .description {
+            margin-bottom: 12px;
+            text-align: justify;
+            line-height: 1.7;
+        }
+        
+        .achievements {
+            margin-left: 25px;
+            margin-top: 8px;
+        }
+        
+        .achievements li {
+            margin-bottom: 4px;
+            position: relative;
+        }
+        
+        .achievements li::before {
+            content: "•";
+            color: #FF8C00;
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+        
+        .skill-category {
+            margin-bottom: 18px;
+            display: inline-block;
+            width: 48%;
+            vertical-align: top;
+        }
+        
+        .skill-category h4 {
+            font-size: 1.1em;
+            color: #2C3E50;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .skill-category p {
+            color: #4682B4;
+            line-height: 1.5;
+        }
+        
+        .gpa {
+            font-style: italic;
+            color: #4682B4;
+            font-weight: 500;
+        }
+        
+        @media print {
+            body {
+                font-size: 11px;
+            }
+            
+            .container {
+                padding: 0;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .section h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{personalInfo.fullName}}</h1>
+            <div class="contact-info">
+                {{#if personalInfo.email}}
+                <a href="mailto:{{personalInfo.email}}">{{personalInfo.email}}</a>
+                {{/if}}
+                {{#if personalInfo.phone}}
+                <span>{{personalInfo.phone}}</span>
+                {{/if}}
+                {{#if personalInfo.address}}
+                <span>{{personalInfo.address}}</span>
+                {{/if}}
+                {{#if personalInfo.website}}
+                <a href="http://{{personalInfo.website}}" target="_blank">{{personalInfo.website}}</a>
+                {{/if}}
+                {{#if personalInfo.linkedin}}
+                <a href="https://linkedin.com/in/{{personalInfo.linkedin}}" target="_blank">LinkedIn</a>
+                {{/if}}
+                {{#if personalInfo.github}}
+                <a href="https://github.com/{{personalInfo.github}}" target="_blank">GitHub</a>
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        {{#if summary}}
+        <div class="section">
+            <h2>Professional Summary</h2>
+            <p>{{summary}}</p>
+        </div>
+        {{/if}}
+
+        <!-- Work Experience -->
+        {{#if workExperience}}
+        <div class="section">
+            <h2>Professional Experience</h2>
+            {{workExperience}}
+        </div>
+        {{/if}}
+
+        <!-- Education -->
+        {{#if education}}
+        <div class="section">
+            <h2>Education</h2>
+            {{education}}
+        </div>
+        {{/if}}
+
+        <!-- Skills -->
+        {{#if skills}}
+        <div class="section">
+            <h2>Technical Skills</h2>
+            {{skills}}
+        </div>
+        {{/if}}
+    </div>
+</body>
+</html>

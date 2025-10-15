@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: resume-portfolio-builder-api
+    env: node
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        fromDatabase:
+          name: resume-builder-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        value: https://your-vercel-app.vercel.app
+      - key: LATEX_DOCKER_IMAGE
+        value: texlive/texlive:latest
+
+databases:
+  - name: resume-builder-db
+    plan: free
+

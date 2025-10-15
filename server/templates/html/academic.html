@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #7C2D12;
+            background: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            border-bottom: 3px solid #7C2D12;
+            padding-bottom: 25px;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            color: #7C2D12;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            font-size: 1em;
+            color: #DC2626;
+        }
+        
+        .contact-info a {
+            color: #7C2D12;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section h2 {
+            font-size: 1.6em;
+            color: #7C2D12;
+            border-bottom: 2px solid #F97316;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .work-item, .education-item {
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 4px solid #E5E7EB;
+        }
+        
+        .work-item h3, .education-item h3 {
+            font-size: 1.3em;
+            color: #2C3E50;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .work-meta, .education-meta {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            color: #DC2626;
+            font-style: italic;
+        }
+        
+        .description {
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        
+        .achievements {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+        
+        .achievements li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+        
+        .achievements li::before {
+            content: "→";
+            color: #F97316;
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+        
+        .skill-category {
+            margin-bottom: 20px;
+            display: inline-block;
+            width: 48%;
+            vertical-align: top;
+        }
+        
+        .skill-category h4 {
+            font-size: 1.2em;
+            color: #2C3E50;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .skill-category p {
+            color: #DC2626;
+            line-height: 1.6;
+            font-size: 1.05em;
+        }
+        
+        .gpa {
+            font-style: italic;
+            color: #DC2626;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        @media print {
+            body {
+                font-size: 12px;
+            }
+            
+            .container {
+                padding: 0;
+            }
+            
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .section h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{personalInfo.fullName}}</h1>
+            <div class="contact-info">
+                {{#if personalInfo.email}}
+                <a href="mailto:{{personalInfo.email}}">{{personalInfo.email}}</a>
+                {{/if}}
+                {{#if personalInfo.phone}}
+                <span>{{personalInfo.phone}}</span>
+                {{/if}}
+                {{#if personalInfo.address}}
+                <span>{{personalInfo.address}}</span>
+                {{/if}}
+                {{#if personalInfo.website}}
+                <a href="http://{{personalInfo.website}}" target="_blank">{{personalInfo.website}}</a>
+                {{/if}}
+                {{#if personalInfo.linkedin}}
+                <a href="https://linkedin.com/in/{{personalInfo.linkedin}}" target="_blank">LinkedIn</a>
+                {{/if}}
+                {{#if personalInfo.github}}
+                <a href="https://github.com/{{personalInfo.github}}" target="_blank">GitHub</a>
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        {{#if summary}}
+        <div class="section">
+            <h2>Professional Summary</h2>
+            <p>{{summary}}</p>
+        </div>
+        {{/if}}
+
+        <!-- Work Experience -->
+        {{#if workExperience}}
+        <div class="section">
+            <h2>Professional Experience</h2>
+            {{workExperience}}
+        </div>
+        {{/if}}
+
+        <!-- Education -->
+        {{#if education}}
+        <div class="section">
+            <h2>Education</h2>
+            {{education}}
+        </div>
+        {{/if}}
+
+        <!-- Skills -->
+        {{#if skills}}
+        <div class="section">
+            <h2>Technical Skills</h2>
+            {{skills}}
+        </div>
+        {{/if}}
+    </div>
+</body>
+</html>

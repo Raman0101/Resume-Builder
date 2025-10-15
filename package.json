@@ -1,0 +1,22 @@
+{
+  "name": "resume-portfolio-builder",
+  "version": "1.0.0",
+  "description": "A complete MERN-based Resume and Portfolio Builder using only free and open-source tools",
+  "main": "server/index.js",
+  "scripts": {
+    "setup": "node setup.js",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "init-templates": "cd server && npm run init-templates"
+  },
+  "keywords": ["resume", "portfolio", "mern", "latex", "pdf", "free", "opensource"],
+  "author": "Resume Portfolio Builder",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
